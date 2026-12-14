@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-220818-B316-ShiftedBinomialCoefficientsNonzeroModuloPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7db3da0e45e51d25c3b4a1be7ca40cf2c006e0b40b447adae659b2ac08d949aa",
+      "source": {
+        "revision": "6839d02cd6a1d7de6b9c50ab997ccd8834ba8d0b",
+        "path": "README.md",
+        "sha256": "9d71f785b0d723f781e722d9fd5c2cdf939a1d4595211dd477104ca4e73b009a",
+        "authors": [
+          "Yuqing He",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Problem Three dot Five on printed page 438 of Results on some conjectures about binomial coefficients. The standing assumptions begin on printed page 437, and the introduction asks the same question on printed page 431.\n问题三点五见该论文印刷第 438 页。适用于第三节全节的假设见印刷第 437 页。印刷第 431 页的引言也提出了同一问题。",
+        "prior_credit": "Victor J. W. Guo and Christian Krattenthaler proposed the earlier conjecture on occurrence of every residue. M. Vsemirnov supplied counterexamples to that conjecture. He and Yuan posed the nonzero-residue question and proved the case where the prime exceeds the upper slope. The independent review of this submission supplied a counterexample for every prime and its factorial derivation. The follow-up implementation prepared the Lean disproof candidate using prime two.\nVictor J. W. Guo 与 Christian Krattenthaler 提出了关于每个余数均出现的猜想。M. Vsemirnov 给出了反例。He 与 Yuan 提出了非零余数的存在性问题，并证明了素数大于上指标斜率的情形。 本提交的独立评审席给出了对任意素数的反例及阶乘推导。续接实现席选取素数二，准备 Lean 否证候选。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $a$ and $b$ be positive integers with $a>b$, let $\\alpha$ and $\\beta$ be arbitrary integers, and let $p$ be a prime with $p\\nmid a$. Must there exist a positive integer $n$ such that $an+\\alpha$ and $bn+\\beta$ are both nonnegative and the following holds?\n$$\n\\binom{an+\\alpha}{bn+\\beta}\\not\\equiv 0\\pmod p\n$$",
+          "title": "He and Yuan’s question on nonzero residues of shifted binomial coefficients",
+          "value": "The question asks whether at least one nonzero residue occurs for every admissible prime and every pair of integer shifts, even in families where some residues never occur."
+        },
+        "zh": {
+          "statement": "设 $a,b$ 为正整数且 $a>b$，$\\alpha,\\beta$ 为任意整数，$p$ 为满足 $p\\nmid a$ 的素数。是否一定存在正整数 $n$，使得 $an+\\alpha$ 和 $bn+\\beta$ 均为非负整数，且满足下式？\n$$\n\\binom{an+\\alpha}{bn+\\beta}\\not\\equiv 0\\pmod p\n$$",
+          "title": "He 与 Yuan 关于移位二项式系数模素数非零的问题",
+          "value": "即使某些余数从不出现，本题仍追问每个符合条件的素数和每一对整数移位能否产生至少一个非零余数。"
+        }
+      }
+    }
+  }
 }
