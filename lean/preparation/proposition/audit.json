@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and equal slopes are excluded. Adjacent slopes are allowed.",
+      "clause": "slopes",
+      "conclusion": "Every pair meeting this chain is tested, regardless of its size relative to p.",
+      "definitions": "The coefficients of n are a in the upper argument and b in the lower argument.",
+      "dependencies": "Transitivity of strict order on the integers gives 0 < a.",
+      "hypotheses": "The chain 0 < b < a is equivalent to the two positivity requirements together with a > b.",
+      "nonvacuity": "The pair a = 2, b = 1 satisfies both inequalities.",
+      "quantifiers": "The universal quantifier includes both integer slopes before the choice of n.",
+      "scope_and_credit": "Section 3, first paragraph on p. 437 of He and Yuan, fixes these slopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative upper shift such as −1 is covered. Neither shift is converted to a natural number before addition.",
+      "clause": "shifts",
+      "conclusion": "The requested witness may depend on both shifts.",
+      "definitions": "The upper expression uses α and the lower expression uses β, each by integer addition.",
+      "dependencies": "The coercion of n from natural numbers to integers allows exact affine arithmetic.",
+      "hypotheses": "No sign or congruence restriction is imposed on either shift.",
+      "nonvacuity": "Taking both shifts zero gives the unshifted subfamily, while α = −1 and β = 0 occur in the counterexample.",
+      "quantifiers": "Both shifts are universally quantified before the witness and may be chosen independently.",
+      "scope_and_credit": "The arbitrary integers on p. 437 are retained even though the proof of the special case on p. 438 makes reductions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime two is allowed for odd a. No restriction on divisibility of b is added.",
+      "clause": "prime",
+      "conclusion": "The question is asked at each such prime, with no requirement that it exceed a.",
+      "definitions": "Nat.Prime selects positive primes, and divisibility of a is tested in the integers.",
+      "dependencies": "The only positive divisors of a prime are one and the prime itself.",
+      "hypotheses": "For prime p, gcd(p,a) = 1 holds exactly when p does not divide a.",
+      "nonvacuity": "For p = 2 and a = 3 the coprimality condition holds.",
+      "quantifiers": "The prime is universally quantified along with the other parameters.",
+      "scope_and_credit": "Page 437 supplies coprimality. Theorem 1.6 on p. 431 proves the narrower case p > a. Remark 3.7 on p. 439 expressly mentions two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is allowed. A coefficient at index zero cannot settle the question.",
+      "clause": "index",
+      "conclusion": "One successful index suffices for each tuple.",
+      "definitions": "The same n occurs in both let bindings. The final conjunction requires 0 < n.",
+      "dependencies": "The introduction on p. 431 spells out positive integer, resolving the notation N in Problem 3.5.",
+      "hypotheses": "Strict positivity is a condition on the witness, so choosing zero cannot make an implication vacuous.",
+      "nonvacuity": "For a = 2, b = 1, p = 3 and zero shifts, index one gives the nonzero residue two.",
+      "quantifiers": "One existential natural index follows the universal parameters and all four hypotheses.",
+      "scope_and_credit": "He and Yuan ask for existence on p. 438. The infinitely many indices in Guo and Krattenthaler’s earlier conjecture on p. 430 have a different scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either expression is negative the conjunction fails even if Int.toNat returns zero. A zero argument is permitted.",
+      "clause": "domain",
+      "conclusion": "Both results must be nonnegative before their natural values can witness a nonzero residue.",
+      "definitions": "Upper is an + α and lower is bn + β, evaluated in the integers.",
+      "dependencies": "The domain follows from the definition at the start of the paper on p. 429. Int.toNat is exact on nonnegative integers.",
+      "hypotheses": "The signs are conditions on the two results of substitution. The shifts themselves remain unrestricted.",
+      "nonvacuity": "For a = 2, b = 1, α = −2, β = −1, n = 1 both arguments are zero and the coefficient is one.",
+      "quantifiers": "The inequalities hold together for the same chosen n.",
+      "scope_and_credit": "The frozen text makes the original domain explicit. Both language versions avoid imposing a global sign condition on all indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value is one at v = 0 and at v = u. It is zero at v > u, so reversing the arguments could change the answer.",
+      "clause": "binomial",
+      "conclusion": "The coefficient is a natural number to which ordinary divisibility applies.",
+      "definitions": "Nat.choose takes the upper argument first and the lower argument second. On 0 ≤ v ≤ u its factorial formula is u! / (v! (u−v)!).",
+      "dependencies": "This uses the factorial formula and vanishing above the diagonal for Mathlib’s Nat.choose.",
+      "hypotheses": "The preceding conjunction ensures both arguments are in the domain of the definition.",
+      "nonvacuity": "At u = 3 and v = 1 the value is three. At u = 1 and v = 3 it is zero.",
+      "quantifiers": "The binomial convention applies to every valid pair of arguments produced by the witness.",
+      "scope_and_credit": "The conventions are exactly those of He and Yuan on p. 429 and of the English and Chinese assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coefficient is always divisible by p. For p = 2 only odd coefficients could witness the assertion.",
+      "clause": "residue",
+      "conclusion": "The target asks for the positive assertion. One admissible tuple giving zero at every positive index disproves it.",
+      "definitions": "For the natural number C = Nat.choose upper lower, C is congruent to zero modulo p exactly when p divides C.",
+      "dependencies": "The equivalence uses divisibility and congruence. The counterexample uses an integer identity before reduction, so it also covers indices divisible by p.",
+      "hypotheses": "The same prime as in the coprimality premise is used for the conclusion.",
+      "nonvacuity": "For any prime p choose a = p+1, b = 1, α = −1 and β = 0. Then p does not divide a. For n ≥ 1 put N = (p+1)n. We have N−1 ≥ n and N−n = pn. The factorial formula gives N·C(N−1,n) = (N−n)·C(N,n). Cancel the positive factor n in the integers to obtain (p+1)·C(N−1,n) = p·C(N,n). Reducing modulo p gives C(N−1,n) ≡ 0 for every n ≥ 1.",
+      "quantifiers": "Nondivisibility is required for at least one valid index for each allowed tuple. The residue itself need not be specified.",
+      "scope_and_credit": "Problem 3.5 asks for one nonzero value. Vsemirnov’s examples address the stronger Conjecture 1.5. The fourth reference attributes this complete counterexample to the independent written review, outside the range p > a of Theorem 1.6.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1ad8dc80748d9b0292d27dee6cf98e170bbf4c6860785170f1d34a4cdcff42e6",
+  "repository": "lean4human/L4H-20261214-220818-B316-ShiftedBinomialCoefficientsNonzeroModuloPrimes",
+  "reviewer_operation": "site-review-fTMW6i3pWamuZsjGrMZf49zOnOVHYw8tqWGSZ_WHUmY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal text on pp. 429, 431, 437 and 438 supplies the definition, positivity of n, standing assumptions and exact question. Both language versions express the same quantifiers, shifts and nonzero condition. Theorem 1.6 and Remark 3.7 distinguish the partial result from the full question. The earlier all-residue conjecture on pp. 430–431 and Problem 3.6 require different conclusions. The fourth reference records a later written disproof, so the source classification remains open-question. The seven checks below account for every condition of Problem 3.5.",
+  "source_digest": "9d71f785b0d723f781e722d9fd5c2cdf939a1d4595211dd477104ca4e73b009a",
+  "target_id": "proposition"
+}
