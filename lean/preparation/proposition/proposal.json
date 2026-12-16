@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a$ and $b$ be positive integers with $a>b$",
+      "id": "slopes",
+      "lean_fragment": "0 < b → b < a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\alpha$ and $\\beta$ be arbitrary integers",
+      "id": "shifts",
+      "lean_fragment": "∀ (a b α β : ℤ) (p : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $p$ be a prime with $p\\nmid a$",
+      "id": "prime",
+      "lean_fragment": "p.Prime → ¬ ((p : ℤ) ∣ a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist a positive integer $n$",
+      "id": "index",
+      "lean_fragment": "∃ n : ℕ,\n        let upper := a * (n : ℤ) + α\n        let lower := b * (n : ℤ) + β\n        0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$an+\\alpha$ and $bn+\\beta$ are both nonnegative",
+      "id": "domain",
+      "lean_fragment": "0 ≤ upper ∧ 0 ≤ lower",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The binomial coefficient $\\binom{u}{v}$ is defined for nonnegative integers $u$ and $v$. It equals $\\frac{u!}{v!(u-v)!}$ when $v\\le u$ and equals zero when $v>u$.",
+      "id": "binomial",
+      "lean_fragment": "Nat.choose (Int.toNat upper) (Int.toNat lower)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{an+\\alpha}{bn+\\beta}\\not\\equiv 0\\pmod p",
+      "id": "residue",
+      "lean_fragment": "¬ (p ∣ Nat.choose (Int.toNat upper) (Int.toNat lower))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6839d02cd6a1d7de6b9c50ab997ccd8834ba8d0b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement keeps all integer shifts and requires a positive index with both arguments in the domain of the binomial coefficient. The independent written review gives a counterexample for every prime by taking the upper slope one greater than the prime and shifting the upper argument down by one.",
+      "credit": "He and Yuan posed this question in their paper on binomial coefficients and proved the case of primes greater than the upper slope. Guo and Krattenthaler had conjectured that every residue occurs infinitely often. Vsemirnov gave counterexamples to that stronger conjecture.",
+      "motivation": "Some shifted binomial sequences miss whole residue classes. He and Yuan ask whether, for each permitted choice of slopes, shifts and prime, at least one coefficient escapes divisibility by that prime.",
+      "statement": "Let $a$ and $b$ be positive integers with $a>b$, let $\\alpha$ and $\\beta$ be arbitrary integers, and let $p$ be a prime with $p\\nmid a$. Must there exist a positive integer $n$ such that $an+\\alpha$ and $bn+\\beta$ are both nonnegative and the following holds?\n$$\n\\binom{an+\\alpha}{bn+\\beta}\\not\\equiv 0\\pmod p\n$$",
+      "title": "He and Yuan’s question on nonzero residues of shifted binomial coefficients"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留任意整数移位，要求同一个正整数使两个指标均有定义，并使系数模该素数非零。独立书面评审将上指标斜率取为素数加一，再把上指标减一，给出了适用于每个素数的反例。",
+      "credit": "He 与 Yuan 在二〇二四年的问题三点五中提出此问，并证明了素数大于上指标斜率的情形。Guo 与 Krattenthaler 此前猜想每个余数都出现无穷多次，Vsemirnov 给出了该较强猜想的反例。",
+      "motivation": "一些移位二项式系数序列会缺少某些余数。He 与 Yuan 追问，对每一组符合条件的斜率、移位和素数，能否找到至少一个不被这个素数整除的系数。",
+      "statement": "设 $a,b$ 为正整数且 $a>b$，$\\alpha,\\beta$ 为任意整数，$p$ 为满足 $p\\nmid a$ 的素数。是否一定存在正整数 $n$，使得 $an+\\alpha$ 和 $bn+\\beta$ 均为非负整数，且满足下式？\n$$\n\\binom{an+\\alpha}{bn+\\beta}\\not\\equiv 0\\pmod p\n$$",
+      "title": "He 与 Yuan 关于移位二项式系数模素数非零的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-220818-B316-ShiftedBinomialCoefficientsNonzeroModuloPrimes",
+  "review_scope": {
+    "boundary_cases": "Zero is allowed in either binomial argument, but n = 0 is excluded. Negative shifted arguments cannot be made into witnesses by truncation. A lower argument larger than the upper gives zero, which is divisible by every prime.",
+    "correspondence": {
+      "conclusion": "For each admissible parameter tuple a single positive integer n must give nonnegative arguments and a coefficient not divisible by p. The question about all possible residues in Problem 3.6 is separate.",
+      "correspondence": "README.md lines 5–7 and 16 map to wishpool_target_prop in Target.lean lines 3–10. The universal binders precede the hypotheses and the witness. The two let bindings use that same witness, and the sign checks make both conversions to natural numbers exact.",
+      "definitions": "Page 429 defines the binomial coefficient on nonnegative integer arguments by the factorial ratio for a lower argument at most the upper one and by zero otherwise. The two shifts are added in the integers. Only valid arguments can witness the conclusion.",
+      "hypotheses": "The opening of Section 3 on p. 437 fixes positive integers a > b, arbitrary integers α and β, and a prime p with gcd(p,a) = 1. For prime p this is equivalent to p not dividing a.",
+      "reviewer": "site-review-fTMW6i3pWamuZsjGrMZf49zOnOVHYw8tqWGSZ_WHUmY",
+      "scope": "This is the positive assertion asked about in Problem 3.5. An affirmative proof must cover all admissible tuples. Its negation requires one admissible tuple with no witness. Theorem 1.6 adds p > a, and Remark 3.7 on p. 439 explicitly leaves p = 2 open in the paper.",
+      "source_statement": "Yuqing He and Pingzhi Yuan, Results on some conjectures about binomial coefficients, Bull. Math. Soc. Sci. Math. Roumanie 67 (115), no. 4 (2024), pp. 429–448. Problem 3.5 on p. 438 asks whether there exists an n in N for which the shifted coefficient is nonzero modulo p. The introduction on p. 431 specifies a positive integer n."
+    },
+    "dependencies": "The target imports Mathlib and uses integer arithmetic, natural primality, divisibility, Int.toNat and Nat.choose. It assumes no theorem about which residues occur. The written counterexample is evidence about the answer and contributes no premise.",
+    "domains": "The slopes and shifts are integers. The strict inequalities force both slopes positive. The prime and witness are natural numbers, with primality and strict positivity checked separately.",
+    "nonvacuity": "With a = 2, b = 1, α = β = 0 and p = 3, n = 1 gives the coefficient 2. With a = 3, b = 1, α = −1, β = 0 and p = 2 the hypotheses still hold, but every admissible coefficient is even.",
+    "preparer": "site-publication-6839d02cd6a1d7de6b9c50ab997ccd8834ba8d0b",
+    "reviewer": "site-review-fTMW6i3pWamuZsjGrMZf49zOnOVHYw8tqWGSZ_WHUmY",
+    "source_sha256": "9d71f785b0d723f781e722d9fd5c2cdf939a1d4595211dd477104ca4e73b009a",
+    "target_digest": "7db3da0e45e51d25c3b4a1be7ca40cf2c006e0b40b447adae659b2ac08d949aa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yuqing He",
+      "Pingzhi Yuan"
+    ],
+    "locator": "Problem Three dot Five on printed page 438 of Results on some conjectures about binomial coefficients. The standing assumptions begin on printed page 437, and the introduction asks the same question on printed page 431.\n问题三点五见该论文印刷第 438 页。适用于第三节全节的假设见印刷第 437 页。印刷第 431 页的引言也提出了同一问题。",
+    "path": "README.md",
+    "prior_credit": "Victor J. W. Guo and Christian Krattenthaler proposed the earlier conjecture on occurrence of every residue. M. Vsemirnov supplied counterexamples to that conjecture. He and Yuan posed the nonzero-residue question and proved the case where the prime exceeds the upper slope. The independent review of this submission supplied a counterexample for every prime and its factorial derivation. The follow-up implementation prepared the Lean disproof candidate using prime two.\nVictor J. W. Guo 与 Christian Krattenthaler 提出了关于每个余数均出现的猜想。M. Vsemirnov 给出了反例。He 与 Yuan 提出了非零余数的存在性问题，并证明了素数大于上指标斜率的情形。 本提交的独立评审席给出了对任意素数的反例及阶乘推导。续接实现席选取素数二，准备 Lean 否证候选。",
+    "revision": "6839d02cd6a1d7de6b9c50ab997ccd8834ba8d0b",
+    "sha256": "9d71f785b0d723f781e722d9fd5c2cdf939a1d4595211dd477104ca4e73b009a"
+  },
+  "source_digest": "9d71f785b0d723f781e722d9fd5c2cdf939a1d4595211dd477104ca4e73b009a",
+  "sources": {
+    "README.md": {
+      "sha256": "9d71f785b0d723f781e722d9fd5c2cdf939a1d4595211dd477104ca4e73b009a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a b α β : ℤ) (p : ℕ),\n    0 < b → b < a → p.Prime → ¬ ((p : ℤ) ∣ a) →\n      ∃ n : ℕ,\n        let upper := a * (n : ℤ) + α\n        let lower := b * (n : ℤ) + β\n        0 < n ∧ 0 ≤ upper ∧ 0 ≤ lower ∧\n          ¬ (p ∣ Nat.choose (Int.toNat upper) (Int.toNat lower))\n",
+    "state": "preparing",
+    "target_digest": "7db3da0e45e51d25c3b4a1be7ca40cf2c006e0b40b447adae659b2ac08d949aa"
+  },
+  "target_id": "proposition"
+}
